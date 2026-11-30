@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import "./Resources.css";
 import PageTitle from "../../components/pagetitle/PageTitle";
+import EditDialoag from "../../components/resourcedialog/EditDialog"
+import DeleteDialoag from "../../components/resourcedialog/DeleteDialog"
 import ResourceTable from "../../components/resourcetable/ResourceTable";
 import ResourceDialog from "../../components/resourcedialog/ResourceDialog";
 import AddResource from "../../components/addresource/AddResource";
