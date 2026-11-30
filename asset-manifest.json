@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/art/static/css/main.a5e272df.css",
-    "main.js": "/art/static/js/main.7f99e00e.js",
+    "main.css": "/art/static/css/main.30baa551.css",
+    "main.js": "/art/static/js/main.4181961e.js",
     "static/media/pinkman.png": "/art/static/media/pinkman.4f00757f79e8919b3957.png",
     "static/media/trainer.png": "/art/static/media/trainer.253ec7c848ffcc27f747.png",
     "static/media/feildsanddragons.jpeg": "/art/static/media/feildsanddragons.c422ef9fee194b6958ac.jpeg",
@@ -10,11 +10,11 @@
     "static/media/logo.png": "/art/static/media/logo.d237b359fadf20bf8e16.png",
     "static/media/reimagined.jpeg": "/art/static/media/reimagined.ffe0cd0fcf83e44db359.jpeg",
     "index.html": "/art/index.html",
-    "main.a5e272df.css.map": "/art/static/css/main.a5e272df.css.map",
-    "main.7f99e00e.js.map": "/art/static/js/main.7f99e00e.js.map"
+    "main.30baa551.css.map": "/art/static/css/main.30baa551.css.map",
+    "main.4181961e.js.map": "/art/static/js/main.4181961e.js.map"
   },
   "entrypoints": [
-    "static/css/main.a5e272df.css",
-    "static/js/main.7f99e00e.js"
+    "static/css/main.30baa551.css",
+    "static/js/main.4181961e.js"
   ]
 }
