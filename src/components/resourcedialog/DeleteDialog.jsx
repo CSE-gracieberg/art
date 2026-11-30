@@ -1,48 +1,50 @@
 import "./ResourceDialog.css";
-import React, {useState} from "react";
+import { useState } from "react";
+import { API_URL } from "../../api";
 
 const DeleteDialog = (props) => {
-    const [result, setResult] = useState("");
+  const [result, setResult] = useState("");
 
+  const deleteResource = async () => {
+    setResult("Deleting....");
 
-    const deleteResource = async (event) => {
-        const response = await fetch(
-            'http://localhost:3001/api/art/${props._id}',
-            {
-                method: "DELETE",
-            }
-        );
+    try {
+      const response = await fetch(`${API_URL}/api/resources/${props._id}`, {
+        method: "DELETE",
+      });
 
-        if (response.status == 200) {
-            SetDialog("Resource successfully deleted");
-            props.hideResource();}
-            else{
-                console.log("error deleting resources", response);
-                setResult(response.message);
-        }
-
+      if (response.status === 200) {
+        props.hideResource();
         props.closeDialog();
-    };
+      } else {
+        const data = await response.json();
+        setResult(data.message || "Error deleting resource");
+      }
+    } catch (err) {
+      console.log("Error deleting resource", err);
+      setResult("Could not reach the server. Please try again.");
+    }
+  };
 
-    return (
-        <div id="delete-dialog" className= "w3-modal">
-            <div className = "w3-modal-content">
-                <div className= "w3-container">
-                    <span 
-                        id="dialog-close"
-                        className = "w3-button w3-display-topright"
-                        onClick = {props.closeDialog}
-                        >
-                            &times;
-                        </span>
-                        <div id="delete-content">
-            <h3>Are you sure you want to delete the {props.name}</h3>
-            <section>
-                <button onClick={deleteResource}>Yes</button>
-                <button onClick={props.closeDialog}>No</button>
-            </section>
-            <span>{result}</span>
-          </div>
+  return (
+    <div id="delete-dialog" className="dialog-backdrop" onClick={props.closeDialog}>
+      <div className="dialog-card" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          className="dialog-close"
+          onClick={props.closeDialog}
+          aria-label="Close"
+        >
+          &times;
+        </button>
+
+        <div id="delete-content">
+          <h3>Are you sure you want to delete {props.name}?</h3>
+          <section>
+            <button onClick={deleteResource}>Yes</button>
+            <button onClick={props.closeDialog}>No</button>
+          </section>
+          <p>{result}</p>
         </div>
       </div>
     </div>
@@ -50,4 +52,3 @@ const DeleteDialog = (props) => {
 };
 
 export default DeleteDialog;
-           

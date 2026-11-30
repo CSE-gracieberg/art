@@ -2,7 +2,9 @@ import { useEffect } from "react";
 import "./ResourceDialog.css";
 import { API_URL } from "../../api";
 
-const ResourceDialog = ({ resource, closeDialog }) => {
+
+
+const ResourceDialog = ({ resource, closeDialog, onEdit, onDelete }) => {
     useEffect(() => {
     const onKey = (e) => {
         if (e.key === "Escape") closeDialog();
@@ -47,6 +49,10 @@ return (
         >
         &#9733; Visit {resource.name} &#9733;
         </a>
+        <div className="dialog-actions">
+            <button onClick={() => onEdit(resource)}>Edit</button>
+            <button onClick={() => onDelete(resource)}>Delete</button>
+        </div>
     </div>
     </div>
 );

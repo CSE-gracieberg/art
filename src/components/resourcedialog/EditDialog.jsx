@@ -1,5 +1,6 @@
-    import "../styles/ResourceDialog.css";
-    import React, { useState } from "react";
+import "./ResourceDialog.css";
+import React, { useState } from "react";
+import { API_URL } from "../../api";
 
     const EditDialog = (props) => {
     const [inputs, setInputs] = useState({
@@ -30,13 +31,10 @@
         setResult("Sending....");
         const formData = new FormData(event.target);
 
-        const response = await fetch(
-        `http://localhost:3001/api/art/${props._id}`,
-        {
-            method: "PUT",
-            body: formData,
-        }
-        );
+        const response = await fetch(`${API_URL}/api/resources/${props._id}`, {
+        method: "PUT",
+        body: formData,
+        });
 
         if (response.status === 200) {
         setResult("Resource updated");
@@ -50,16 +48,17 @@
     };
 
     return (
-        <div id="edit-dialog" className="w3-modal">
-        <div className="w3-modal-content">
-            <div className="w3-container">
-            <span
-                id="dialog-close"
-                className="w3-button w3-display-topright"
-                onClick={props.closeDialog}
-            >
-                &times;
-            </span>
+    <div id="edit-dialog" className="dialog-backdrop" onClick={props.closeDialog}>
+            <div className="dialog-card" onClick={(e) => e.stopPropagation()}>
+                <div className="w3-container">
+                <button
+        type="button"
+        className="dialog-close"
+        onClick={props.closeDialog}
+        aria-label="Close"
+    >
+        &times;
+    </button>
             <form id="edit-property-form" onSubmit={onSubmit}>
                 <p>
                 <label htmlFor="name "> Name:</label>
@@ -74,30 +73,41 @@
                 </p>
                 <p> 
                  <label htmlFor="category">Type</label>
-                <select id="category" name="category" value={values.category} onChange={handleChange}>
-                    <option value="">Choose...</option>
+                        <select id="category" name="category" value={inputs.category} onChange={handleChange}>
+                        <option value="">Choose...</option>
                     <option value="video">Video</option>
                     <option value="shopping">Shopping</option>
                 </select>
                 </p>
                 <p>
-                <label htmlFor="bedrooms">Bedrooms:</label>
+                <label htmlFor="description">Description:</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    value={inputs.description || ""}
+                    onChange={handleChange}
+                    minLength={10}
+                    required
+                />
+                </p>
+                <p>
+                <label htmlFor="skill_level">Skill Level:</label>
                 <input
-                    type="number"
-                    id="bedrooms"
-                    name="bedrooms"
-                    value={inputs.bedrooms || ""}
+                    type="text"
+                    id="skill_level"
+                    name="skill_level"
+                    value={inputs.skill_level || ""}
                     onChange={handleChange}
                     required
                 />
                 </p>
                 <p>
-                <label htmlFor="bathrooms">Bathrooms:</label>
+                <label htmlFor="link">Link:</label>
                 <input
-                    type="number"
-                    id="bathrooms"
-                    name="bathrooms"
-                    value={inputs.bathrooms || ""}
+                    type="url"
+                    id="link"
+                    name="link"
+                    value={inputs.link || ""}
                     onChange={handleChange}
                     required
                 />

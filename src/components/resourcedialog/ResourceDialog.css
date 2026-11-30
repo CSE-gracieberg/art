@@ -103,3 +103,136 @@
     border-radius: 20px;
 }
 }
+
+/* ---------- Edit / Delete buttons in the details popup ---------- */
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.dialog-actions button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #6b4fbb;
+  color: #fff;
+}
+
+.dialog-actions button:last-child {
+  background: #c0392b;
+}
+
+.dialog-actions button:hover {
+  opacity: 0.85;
+}
+
+edit-dialog .dialog-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#edit-property-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+#edit-property-form p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+#edit-property-form label {
+  font-weight: bold;
+}
+
+#edit-property-form input[type="text"],
+#edit-property-form input[type="url"],
+#edit-property-form select,
+#edit-property-form textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+#edit-property-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#edit-property-form input:focus,
+#edit-property-form select:focus,
+#edit-property-form textarea:focus {
+  outline: 2px solid #6b4fbb;
+  border-color: #6b4fbb;
+}
+
+#edit-property-form .columns {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#img-prev {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#edit-property-form button[type="submit"] {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #6b4fbb;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#edit-property-form button[type="submit"]:hover {
+  opacity: 0.85;
+}
+
+
+#delete-content {
+  text-align: center;
+  padding: 16px 0;
+}
+
+#delete-content section {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#delete-content button {
+  padding: 8px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #6b4fbb;
+  color: #fff;
+}
+
+#delete-content button:first-child {
+  background: #c0392b;
+}
+
+#delete-content button:hover {
+  opacity: 0.85;
+}

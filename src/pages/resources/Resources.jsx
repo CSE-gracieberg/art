@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import "./Resources.css";
 import PageTitle from "../../components/pagetitle/PageTitle";
-import EditDialoag from "../../components/resourcedialog/EditDialog"
-import DeleteDialoag from "../../components/resourcedialog/DeleteDialog"
 import ResourceTable from "../../components/resourcetable/ResourceTable";
 import ResourceDialog from "../../components/resourcedialog/ResourceDialog";
+import EditDialog from "../../components/resourcedialog/EditDialog";
+import DeleteDialog from "../../components/resourcedialog/DeleteDialog";
 import AddResource from "../../components/addresource/AddResource";
 import { API_URL } from "../../api";
 
@@ -12,9 +12,12 @@ const Resources = () => {
   const [resources, setResources] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [notice, setNotice] = useState("");
+
   const [selected, setSelected] = useState(null);
   const [showAdd, setShowAdd] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
 
   useEffect(() => {
     const getResources = async () => {
@@ -54,6 +57,28 @@ const Resources = () => {
     setShowAdd(false);
   };
 
+  const startEdit = (resource) => {
+    setSelected(null);
+    setEditing(resource);
+  };
+
+  const startDelete = (resource) => {
+    setSelected(null);
+    setDeleting(resource);
+  };
+
+  const updateResource = (updated) => {
+    setResources((previous) =>
+      previous.map((r) => (r._id === updated._id ? updated : r))
+    );
+    setNotice(`${updated.name} was updated!`);
+  };
+
+  const removeResource = () => {
+    setResources((previous) => previous.filter((r) => r._id !== deleting._id));
+    setNotice(`${deleting.name} was deleted.`);
+  };
+
   const videos = resources.filter((r) => r.category === "video");
   const shopping = resources.filter((r) => r.category === "shopping");
 
@@ -66,7 +91,8 @@ const Resources = () => {
 
       {loading && (
         <p className="resources-message">
-          &#9733; Loading resources... this can take up to a minute while the server wakes up &#9733;
+          &#9733; Loading resources... this can take up to a minute while the
+          server wakes up &#9733;
         </p>
       )}
 
@@ -78,7 +104,9 @@ const Resources = () => {
 
       {!loading && !error && (
         <>
-          <p className="resources-message">Click any row for more details &#9733;</p>
+          <p className="resources-message">
+            Click any row for more details &#9733;
+          </p>
 
           <div className="add-bar">
             <button className="add-open" onClick={() => setShowAdd(true)}>
@@ -114,6 +142,8 @@ const Resources = () => {
         <ResourceDialog
           resource={selected}
           closeDialog={() => setSelected(null)}
+          onEdit={startEdit}
+          onDelete={startDelete}
         />
       )}
 
@@ -121,6 +151,23 @@ const Resources = () => {
         <AddResource
           closeDialog={() => setShowAdd(false)}
           onAdded={addResource}
+        />
+      )}
+
+      {editing && (
+        <EditDialog
+          {...editing}
+          main_image={editing.img_name}
+          editResource={updateResource}
+          closeDialog={() => setEditing(null)}
+        />
+      )}
+
+      {deleting && (
+        <DeleteDialog
+          {...deleting}
+          hideResource={removeResource}
+          closeDialog={() => setDeleting(null)}
         />
       )}
     </div>
